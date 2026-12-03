@@ -11,8 +11,10 @@ const nextConfig = {
   // function's filesystem and fs.readFileSync() from src/lib/pdf.ts 404s
   // at runtime — surfacing as "unknown font format" from fontkit.
   outputFileTracingIncludes: {
-    "/api/invoices/**": ["./public/fonts/**"],
-    "/api/**": ["./public/fonts/**"],
+    // pdfkit 0.21 lazy-loads its standard fonts (Helvetica etc.) via a
+    // dynamic require that the tracer can't see — ship them explicitly.
+    "/api/invoices/**": ["./public/fonts/**", "./node_modules/pdfkit/js/standard-fonts/**"],
+    "/api/**": ["./public/fonts/**", "./node_modules/pdfkit/js/standard-fonts/**"],
   },
 };
 export default nextConfig;

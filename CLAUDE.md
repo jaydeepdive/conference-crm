@@ -5,7 +5,7 @@
 > they are in `LOCAL_SECRETS.md` in this same folder (git-ignored, on Jordan's
 > Mac only). If that file is missing, ask Jordan to paste the tokens.
 >
-> Last updated: 2026-11-02 (handoff verified) · Live version: **v7.13** · ~98 commits on `main`
+> Last updated: 2026-11-02 (handoff verified) · Live version: **v7.14** · ~98 commits on `main`
 
 
 ## ▶ START HERE (new chat / remote session)
@@ -461,6 +461,9 @@ meetings, profiles, sent_email_recipients, sent_emails.
    mismatched renderer 4.1.5. Fix: renderer 4.9.2 + regenerated full lockfile
    (next 15.5.29, react 19.3.1). Verified local render + next build. If PDFs break
    again, check `npm ls @react-pdf/*` for mixed major versions first.
+   v7.14: pdfkit 0.21 lazy-requires standard fonts (Helvetica) → not traced by
+   Vercel → "Cannot load the standard font". Fixed via next.config.mjs
+   outputFileTracingIncludes `./node_modules/pdfkit/js/standard-fonts/**`.
 
 ## 7. History (condensed)
 
