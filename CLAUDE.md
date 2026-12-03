@@ -5,7 +5,7 @@
 > they are in `LOCAL_SECRETS.md` in this same folder (git-ignored, on Jordan's
 > Mac only). If that file is missing, ask Jordan to paste the tokens.
 >
-> Last updated: 2026-11-02 (handoff verified) · Live version: **v7.11** · ~98 commits on `main`
+> Last updated: 2026-11-02 (handoff verified) · Live version: **v7.13** · ~98 commits on `main`
 
 
 ## ▶ START HERE (new chat / remote session)
@@ -160,7 +160,7 @@ not block builds.
 ## 4. Code map (Next.js 15 App Router + TypeScript + Tailwind + Supabase)
 
 Deps: next ^15.5.7, react 19, @supabase/ssr, @supabase/supabase-js,
-@react-pdf/renderer **4.1.5 (pinned)**, googleapis, @anthropic-ai/sdk.
+@react-pdf/renderer **4.9.2 (pinned; package-lock.json is now real & complete — keep it committed)**, googleapis, @anthropic-ai/sdk.
 
 ### Theming
 Tailwind tokens are CSS variables (`--c-ink/-muted/-line/-utility/-accent`
@@ -454,6 +454,13 @@ meetings, profiles, sent_email_recipients, sent_emails.
 6c. Nov 23 (migration 0048): meeting_default_table rewritten — remote location when scheduled/proposed time is a company extra slot, else company table; 14 Tuesday meetings had NULL location (fixed by touching rows). Rob Saltsman: 3 pending accepted + Ravena 2:30 booked by admin.
 
 6d. v7.11 (migration 0049): admin tab Thank-you emails (/platform/admin/thankyou, src/lib/thankyou.ts, API /api/platform/admin/thankyou): personalized post-event emails — companies (each attending person) get investors met (email); investors get companies met (contact · email · phone). Preview, Send test, Send all per side; thankyou_sends prevents duplicates. Only sends when Jordan presses Send.
+
+6e. v7.13 (Dec 3): invoice PDF "unitsPerEm" crash again — cause: package-lock.json
+   was stale (June, no @react-pdf entries) so every Vercel build pulled the newest
+   @react-pdf sub-packages; Nov 26 releases (render 4.7.2 / textkit 7.1 / font 4.2)
+   mismatched renderer 4.1.5. Fix: renderer 4.9.2 + regenerated full lockfile
+   (next 15.5.29, react 19.3.1). Verified local render + next build. If PDFs break
+   again, check `npm ls @react-pdf/*` for mixed major versions first.
 
 ## 7. History (condensed)
 
